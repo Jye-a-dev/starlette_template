@@ -1,0 +1,31 @@
+{
+  "name": "starlette-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Production-ready Starlette template managed with uv and npm tooling",
+  "scripts": {
+    "dev": "uv run python -m src.main --reload",
+    "build": "uv run python -m compileall src",
+    "start": "uv run python -m src.main --no-reload",
+    "type-check": "uv run mypy src",
+    "lint": "uv run ruff check src",
+    "format": "uv run ruff format src && npx prettier --write .",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "src/**/*.py": [
+      "uv run ruff check --fix",
+      "uv run ruff format"
+    ],
+    "*.{json,md,cjs,yml,yaml}": [
+      "npx prettier --write"
+    ]
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.1"
+  }
+}
